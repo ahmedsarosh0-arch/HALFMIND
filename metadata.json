@@ -1,0 +1,6 @@
+{
+  "name": "HalfMind — AI Apps Directory",
+  "description": "A curated index of essential AI apps for voice, video, avatars, image, music, writing, and code—including ElevenLabs, HeyGen, Higgsfield, Runway, and more.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

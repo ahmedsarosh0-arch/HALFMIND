@@ -1,0 +1,128 @@
+export interface OfficialPlanEntry {
+  planName: string;
+  monthlyUsd: number | null;
+  note?: string;
+}
+
+/** Rounds half of an official USD price to 2 decimal places. */
+export function getHalfPriceUsd(officialUsd: number): number {
+  return Math.round((officialUsd / 2) * 100) / 100;
+}
+
+export function formatDollar(amount: number): string {
+  return `$${amount.toFixed(2)}`;
+}
+
+/**
+ * Official stated monthly entry / standard plan prices (US list pricing, 2026)
+ * for every product in the catalog.
+ */
+export const OFFICIAL_PLANS: Record<string, OfficialPlanEntry> = {
+  // Flagship AI Apps
+  elevenlabs: { planName: 'Starter', monthlyUsd: 6, note: 'Monthly billing (Creator is $22/mo)' },
+  heygen: { planName: 'Creator', monthlyUsd: 29, note: '$24/mo billed annually' },
+  higgsfield: { planName: 'Starter', monthlyUsd: 19, note: 'Monthly plan' },
+  runway: { planName: 'Standard', monthlyUsd: 15, note: '$12/mo billed annually' },
+  midjourney: { planName: 'Basic', monthlyUsd: 10, note: 'Standard plan is $30/mo' },
+  sora: { planName: 'ChatGPT Plus', monthlyUsd: 20, note: 'Bundled with Plus' },
+  kling: { planName: 'Standard', monthlyUsd: 10, note: 'Regular monthly renewal' },
+  suno: { planName: 'Pro', monthlyUsd: 10, note: '$8/mo billed annually' },
+  cursor: { planName: 'Pro', monthlyUsd: 20, note: 'Monthly billing' },
+  claude: { planName: 'Pro', monthlyUsd: 20, note: '$17/mo billed annually' },
+  chatgpt: { planName: 'Plus', monthlyUsd: 20, note: 'Monthly billing' },
+  gemini: { planName: 'Google AI Pro', monthlyUsd: 20, note: 'Monthly billing' },
+  'luma-dream-machine': { planName: 'Lite', monthlyUsd: 9.99, note: 'Monthly billing' },
+  pika: { planName: 'Standard', monthlyUsd: 10, note: '$8/mo billed annually' },
+  veo: { planName: 'Google AI Pro', monthlyUsd: 19.99, note: 'Included with AI Pro' },
+  hailuo: { planName: 'Standard', monthlyUsd: 9.99, note: 'Monthly billing' },
+  descript: { planName: 'Hobbyist', monthlyUsd: 19, note: '$12/mo billed annually' },
+  opusclip: { planName: 'Starter', monthlyUsd: 15, note: 'Monthly billing' },
+  synthesia: { planName: 'Starter', monthlyUsd: 29, note: '$18/mo billed annually' },
+  did: { planName: 'Lite', monthlyUsd: 5.9, note: 'Monthly billing' },
+  hedra: { planName: 'Basic', monthlyUsd: 10, note: 'Monthly billing' },
+  captions: { planName: 'Pro', monthlyUsd: 9.99, note: 'Monthly billing' },
+  cartesia: { planName: 'Pro', monthlyUsd: 5, note: 'Entry monthly tier' },
+  murf: { planName: 'Creator', monthlyUsd: 29, note: '$19/mo billed annually' },
+  playht: { planName: 'Creator', monthlyUsd: 39, note: '$31/mo billed annually' },
+  resemble: { planName: 'Flex / Pay-as-you-go', monthlyUsd: 10, note: 'Typical starter usage' },
+  deepgram: { planName: 'Pay-as-you-go API', monthlyUsd: null, note: 'Usage-based ($200 free credit)' },
+  flux: { planName: 'Open Weights / API', monthlyUsd: 0, note: 'Free open weights; metered API' },
+  ideogram: { planName: 'Basic', monthlyUsd: 8, note: '$7/mo billed annually' },
+  recraft: { planName: 'Basic', monthlyUsd: 12, note: '$10/mo billed annually' },
+  magnific: { planName: 'Pro', monthlyUsd: 39, note: 'Monthly billing' },
+  leonardo: { planName: 'Apprentice', monthlyUsd: 12, note: '$10/mo billed annually' },
+  'adobe-firefly': { planName: 'Standard', monthlyUsd: 9.99, note: 'Monthly billing' },
+  krea: { planName: 'Basic', monthlyUsd: 10, note: '$9/mo billed annually' },
+  comfyui: { planName: 'Open Source', monthlyUsd: 0, note: 'Free locally (BYO GPU)' },
+  udio: { planName: 'Standard', monthlyUsd: 10, note: 'Monthly billing' },
+  perplexity: { planName: 'Pro', monthlyUsd: 20, note: 'Monthly billing' },
+  notebooklm: { planName: 'Free / AI Pro', monthlyUsd: 0, note: 'Core notebooks free' },
+  deepl: { planName: 'Starter', monthlyUsd: 10.49, note: '$8.74/mo billed annually' },
+  windsurf: { planName: 'Pro', monthlyUsd: 15, note: 'Monthly billing' },
+  v0: { planName: 'Premium', monthlyUsd: 20, note: 'Monthly billing' },
+  lovable: { planName: 'Pro', monthlyUsd: 25, note: 'Monthly billing' },
+  bolt: { planName: 'Pro', monthlyUsd: 20, note: 'Monthly billing' },
+  'github-copilot': { planName: 'Pro', monthlyUsd: 10, note: 'Monthly billing' },
+  replit: { planName: 'Core', monthlyUsd: 25, note: '$20/mo billed annually' },
+  gamma: { planName: 'Plus', monthlyUsd: 10, note: '$8/mo billed annually' },
+  'notion-ai': { planName: 'Business / AI', monthlyUsd: 20, note: 'Per member monthly' },
+  granola: { planName: 'Basic', monthlyUsd: 18, note: 'Monthly billing' },
+  fireflies: { planName: 'Pro', monthlyUsd: 18, note: '$10/mo billed annually' },
+  meshy: { planName: 'Pro', monthlyUsd: 20, note: '$16/mo billed annually' },
+  tripo: { planName: 'Pro', monthlyUsd: 19.9, note: '$16/mo billed annually' },
+  zapier: { planName: 'Professional', monthlyUsd: 29.99, note: '$19.99/mo billed annually' },
+  'canva-magic': { planName: 'Pro', monthlyUsd: 18, note: '$12/mo billed annually' },
+  spline: { planName: 'Basic', monthlyUsd: 12, note: 'Monthly billing' },
+
+  // Catalog Screenshot Products (50 new items)
+  storyblocks: { planName: 'Unlimited All Access', monthlyUsd: 29, note: 'Annual eq. (Essentials ~$21/mo)' },
+  freepik: { planName: 'Premium', monthlyUsd: 20, note: '$14.50/mo billed annually' },
+  'adobe-creative-cloud': { planName: 'Creative Cloud Pro', monthlyUsd: 69.99, note: 'Standard tier $54.99/mo' },
+  'pictory-ai': { planName: 'Professional', monthlyUsd: 59, note: 'Starter is $29/mo' },
+  'linkedin-premium-career': { planName: 'Career Monthly', monthlyUsd: 39.99, note: '~$19.99/mo billed annually' },
+  'vidiq-boost': { planName: 'Boost Monthly', monthlyUsd: 39, note: '$16.58/mo billed annually' },
+  ahrefs: { planName: 'Starter', monthlyUsd: 29, note: 'Lite is $129/mo' },
+  grammarly: { planName: 'Pro Monthly', monthlyUsd: 30, note: '$12/mo billed annually' },
+  quillbot: { planName: 'Premium Monthly', monthlyUsd: 19.95, note: '$8.33/mo billed annually' },
+  'turnitin-instructor': { planName: 'Institutional / Seat', monthlyUsd: 3, note: 'Est. per-seat annual equivalent' },
+  'surfshark-vpn': { planName: 'Starter Monthly', monthlyUsd: 16.45, note: 'Down to ~$2.49/mo on 2-yr plan' },
+  'wellsaid-labs': { planName: 'Starter Monthly', monthlyUsd: 19, note: 'Pro is $49/mo' },
+  'fliki-ai': { planName: 'Standard Monthly', monthlyUsd: 28, note: 'Premium is $88/mo' },
+  vyond: { planName: 'Starter Monthly', monthlyUsd: 99, note: '$58/mo billed annually' },
+  'jasper-ai': { planName: 'Pro Monthly', monthlyUsd: 69, note: '$59/mo billed annually' },
+  'youtube-premium': { planName: 'Individual', monthlyUsd: 15.99, note: 'Student/Lite is $8.99/mo' },
+  'prime-video': { planName: 'Standalone Video', monthlyUsd: 8.99, note: 'Full Prime is $14.99/mo' },
+  'envato-elements': { planName: 'Core Monthly', monthlyUsd: 39, note: '$16.50/mo billed annually' },
+  'originality-ai': { planName: 'Pro Monthly', monthlyUsd: 14.95, note: '$12.95/mo billed annually' },
+  'moz-pro': { planName: 'Medium Monthly', monthlyUsd: 179, note: 'Starter is $49/mo' },
+  'netflix-private': { planName: 'Standard (Ad-free)', monthlyUsd: 19.99, note: 'With ads $8.99/mo' },
+  'microsoft-365': { planName: 'Personal', monthlyUsd: 5.83, note: '$69.99/year equivalent' },
+  doodly: { planName: 'Standard Monthly', monthlyUsd: 49, note: 'Enterprise is $79/mo' },
+  'iptv-opplex': { planName: 'Monthly IPTV', monthlyUsd: 10, note: 'Typical monthly tier' },
+  'lite-plan-bundle': { planName: 'Combined retail eq.', monthlyUsd: 199, note: 'Est. value of bundled SEO/writing tools' },
+  voicemaker: { planName: 'Basic Monthly', monthlyUsd: 5, note: 'Pro is $10/mo' },
+  animaker: { planName: 'Starter Monthly', monthlyUsd: 45, note: '$25/mo billed annually' },
+  'surfer-seo': { planName: 'Standard Monthly', monthlyUsd: 119, note: 'Discovery is $59/mo' },
+  quetext: { planName: 'Essential Monthly', monthlyUsd: 14.99, note: '$9.99/mo billed annually' },
+  'adobe-stock': { planName: '10 Credits Plan', monthlyUsd: 29.99, note: 'Annual commitment, billed monthly' },
+  quizlet: { planName: 'Quizlet Plus', monthlyUsd: 7.99, note: '$35.99/year annual option' },
+  copymatic: { planName: 'Pro Monthly', monthlyUsd: 49, note: 'Starter is $29/mo' },
+  ullu: { planName: 'Monthly Pass', monthlyUsd: 5.99, note: 'Converted regional monthly tier' },
+  'course-hero': { planName: 'Premier Monthly', monthlyUsd: 40, note: 'Lower on annual billing' },
+  'copy-ai': { planName: 'Chat Plan', monthlyUsd: 29, note: '$24/mo billed annually' },
+  'zenmate-vpn': { planName: 'Monthly VPN', monthlyUsd: 10.99, note: 'Standard monthly rate' },
+  wordhero: { planName: 'Pro Monthly', monthlyUsd: 49, note: 'Unlimited writing plan' },
+  closerscopy: { planName: 'Power Monthly', monthlyUsd: 49.99, note: 'Standard monthly rate' },
+  egrow: { planName: 'Basic Monthly', monthlyUsd: 19, note: 'Amazon seller tool' },
+  'jungle-scout': { planName: 'Starter Monthly', monthlyUsd: 49, note: '$29/mo billed annually' },
+  'keepa-pro': { planName: 'Data Access Monthly', monthlyUsd: 21, note: '€19/mo (~$21 USD)' },
+  'helium-10': { planName: 'Platinum Monthly', monthlyUsd: 129, note: '$99/mo billed annually' },
+  wordtune: { planName: 'Unlimited Monthly', monthlyUsd: 19.99, note: 'Advanced is $13.99/mo' },
+  ubersuggest: { planName: 'Individual Monthly', monthlyUsd: 29, note: '$16/mo billed annually' },
+  wordai: { planName: 'Monthly Unlimited', monthlyUsd: 57, note: '$27/mo billed annually' },
+  kwfinder: { planName: 'Mangools Basic', monthlyUsd: 29, note: '~$19.90/mo billed annually' },
+  nordvpn: { planName: 'Basic Monthly', monthlyUsd: 14.99, note: '~$2.99–$3.49/mo on multi-year' },
+  scribd: { planName: 'Standard Monthly', monthlyUsd: 11.99, note: 'After 30-day trial' },
+  skillshare: { planName: 'Monthly App Tier', monthlyUsd: 29, note: '$13.99/mo billed annually' },
+  semrush: { planName: 'SEO / Guru Monthly', monthlyUsd: 139, note: 'Pro+ is $299/mo' },
+};
